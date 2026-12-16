@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin — Kas Iuran</title>
+<meta name="theme-color" content="#0f1a2f"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1>Panel Admin</h1><small id="update">SMP Pasundan 3</small></div>
+    <div class="row"><a class="btn sm" href="/">Beranda</a><button class="btn sm" id="logout" hidden>Keluar</button></div></header>
+
+  <form class="card" id="login" hidden>
+    <h2>Login Admin</h2>
+    <label for="user">Username</label><input id="user" autocomplete="username" required>
+    <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required>
+    <div class="row sep"><button class="btn primary">Masuk</button></div>
+  </form>
+
+  <main id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button class="btn" role="tab" data-tab="setor">Setoran</button>
+      <button class="btn" role="tab" data-tab="belanja">Belanja</button>
+      <button class="btn" role="tab" data-tab="foto">Kamera</button>
+      <button class="btn" role="tab" data-tab="laporan">Laporan</button>
+      <button class="btn" role="tab" data-tab="lain">Histori &amp; Atur</button>
+    </nav>
+
+    <div data-panel="setor">
+      <section class="card">
+        <h2>Data Siswa</h2>
+        <div class="row"><input id="cari" placeholder="Cari nama / NIS…" aria-label="Cari"><button class="btn" id="siswaBaru">+ Siswa baru</button></div>
+        <div class="scroll sep"><table><thead><tr><th>Siswa</th><th>Progres</th><th class="num">Total &amp; status</th></tr></thead><tbody id="siswa"></tbody></table></div>
+      </section>
+      <section class="card">
+        <h2>Transaksi Setoran Terbaru</h2>
+        <div class="scroll"><table><thead><tr><th>Waktu</th><th>Siswa</th><th class="num">Jumlah</th><th></th></tr></thead><tbody id="riwayat"></tbody></table></div>
+      </section>
+      <button class="fab" id="fab" aria-label="Tambah setoran">+</button>
+    </div>
+
+    <div data-panel="belanja" hidden>
+      <section class="card">
+        <h2 id="judulBelanja">Transaksi Pembelian Perlengkapan</h2>
+        <div class="row"><button class="btn primary" id="scanProduk">📷 Scan barcode / QR</button><button class="btn" id="itemManual">+ Barang tanpa kode</button></div>
+        <div class="scroll sep"><table><thead><tr><th>Produk</th><th class="num">Qty × Harga</th><th class="num">Jumlah</th><th></th></tr></thead><tbody id="keranjang"></tbody></table></div>
+        <label for="penjual">Nama penjual (orang yang menerima uang)</label><input id="penjual">
+        <label>Foto nota / barang (opsional)</label>
+        <div class="row"><button class="btn" id="fotoNota">📷 Ambil foto</button><span class="muted" id="notaInfo">Belum ada foto</span></div>
+        <div class="sep">
+          <label>Tanda tangan Pembeli (petugas sekolah)</label><canvas class="sign" id="ttd1"></canvas>
+          <button class="btn sm" data-clear="ttd1">Ulangi</button>
+          <label>Tanda tangan Penjual (pihak toko)</label><canvas class="sign" id="ttd2"></canvas>
+          <button class="btn sm" data-clear="ttd2">Ulangi</button>
+        </div>
+        <div class="row sep"><button class="btn ok" id="simpanBelanja">✔ Simpan transaksi</button><button class="btn" id="batalBelanja">Kosongkan</button></div>
+      </section>
+      <section class="card">
+        <h2>Riwayat Pengeluaran</h2>
+        <div class="scroll"><table><thead><tr><th>Waktu</th><th>Keperluan</th><th class="num">Jumlah</th><th></th></tr></thead><tbody id="keluar"></tbody></table></div>
+      </section>
+    </div>
+
+    <div data-panel="foto" hidden>
+      <section class="card">
+        <h2>Dokumentasi Kegiatan dengan Watermark</h2>
+        <label for="kegiatan">Nama kegiatan *</label><input id="kegiatan">
+        <label for="tempat">Nama tempat * (otomatis dari GPS, boleh dikoreksi)</label><textarea id="tempat" rows="2"></textarea>
+        <div class="row"><button class="btn sm" id="gps">📍 Ambil lokasi GPS</button><span class="muted" id="koordinat"></span></div>
+        <label for="namaUser">Nama user (opsional)</label><input id="namaUser">
+        <label for="info">Info (opsional)</label><input id="info">
+        <div class="row sep"><button class="btn primary" id="ambilKegiatan">📷 Buka kamera</button></div>
+        <div id="hasil" hidden class="sep"><img class="preview" id="hasilImg" alt="Hasil foto">
+          <p class="muted">Waktu pada foto adalah saat foto diambil.</p>
+          <div class="row"><button class="btn ok" id="simpanFoto">Simpan ke Drive</button><button class="btn" id="unduhFoto">⬇ Unduh</button></div></div>
+      </section>
+      <section class="card"><h2>Dokumentasi Tersimpan</h2><div class="scroll"><table><tbody id="dok"></tbody></table></div></section>
+    </div>
+
+    <div data-panel="laporan" hidden>
+      <section class="card">
+        <h2>Unduh &amp; Arsipkan Laporan</h2>
+        <label for="jenis">Jenis laporan</label>
+        <select id="jenis"><option value="keluar">laporan Pengeluaran Kas Sekolah</option><option value="kas">Berita Acara Laporan KAS</option></select>
+        <label for="periode">Periode</label>
+        <div class="row"><select id="periode"><option value="bulan">Bulan ini</option><option value="minggu">Minggu ini</option><option value="semua">Semua</option><option value="custom">Pilih tanggal</option></select>
+          <input type="date" id="dari" aria-label="Dari" hidden><input type="date" id="sampai" aria-label="Sampai" hidden></div>
+        <p class="muted sep" id="ringkas"></p>
+        <div class="row"><button class="btn" data-ekspor="xlsx">⬇ Excel</button><button class="btn primary" data-ekspor="pdf">⬇ PDF</button></div>
+        <div class="row sep"><button class="btn" data-ekspor="xlsx" data-drive>☁ Excel ke Drive</button><button class="btn" data-ekspor="pdf" data-drive>☁ PDF ke Drive</button></div>
+      </section>
+    </div>
+
+    <div data-panel="lain" hidden>
+      <section class="card">
+        <h2>Pengaturan Kamera (perangkat ini)</h2>
+        <label for="cFacing">Kamera</label><select id="cFacing" data-cam="facing"><option value="environment">Belakang</option><option value="user">Depan</option></select>
+        <label for="cRes">Resolusi</label><select id="cRes" data-cam="res"><option value="1280">HD (hemat)</option><option value="1920">Full HD</option><option value="3840">Maksimal</option></select>
+        <label>Kecerahan</label><input type="range" data-cam="bright" min="60" max="160">
+        <label>Kontras</label><input type="range" data-cam="contrast" min="60" max="160">
+        <label>Ketajaman</label><input type="range" data-cam="sharp" min="0" max="100">
+      </section>
+      <section class="card">
+        <h2>Import Siswa dari Excel</h2>
+        <p class="muted">Kolom: NIS, Nama, Gender (L/P), QR (opsional). Hanya menambah siswa baru.</p>
+        <input type="file" id="file" accept=".xlsx,.xls">
+      </section>
+      <section class="card">
+        <h2>Log Histori</h2>
+        <div class="row"><button class="btn sm" id="logXls">⬇ Excel</button><button class="btn sm" id="migrasi" hidden>Pindahkan log lama di perangkat ini</button></div>
+        <div class="scroll sep" style="max-height:380px;overflow:auto"><table><thead><tr><th>Waktu</th><th>Aksi</th><th>Detail</th></tr></thead><tbody id="log"></tbody></table></div>
+      </section>
+      <p style="text-align:center;margin-top:30px"><button class="btn quiet" id="reset">Reset perangkat ini</button></p>
+    </div>
+  </main>
+<footer>
+  <div class="row">
+    <a class="btn sm" href="https://www.linkedin.com/in/yudi-dwiranto-cs77" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn sm" href="https://web.facebook.com/ydwiranto" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn sm" href="https://www.instagram.com/cahsragen_77" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn sm" href="https://wa.me/6281389188903" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn sm" href="https://id.shp.ee/yudmwbm1" target="_blank" rel="noopener">Shopee</a>
+    <a class="btn sm" href="https://www.tiktok.com/@selarasdirumah" target="_blank" rel="noopener">TikTok</a>
+  </div>
+  Handcrafted with ❤️ by <strong>Andrew Dwiranto</strong> (Cah_Sragen_77, Indonesia)<br>© 2026 Hak Cipta Dilindungi Undang-Undang
+</footer>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"><h3 id="dlgTitle"></h3><div id="dlgBody"></div>
+  <div class="actions"><button type="button" class="btn" id="dlgNo">Batal</button><button class="btn primary" id="dlgOk">Simpan</button></div></form></dialog>
+
+<dialog id="cam"><h3 id="camTitle">Kamera</h3><video id="video" playsinline muted autoplay></video>
+  <label id="zoomWrap" hidden>Zoom<input type="range" id="zoom"></label>
+  <div class="actions"><button type="button" class="btn" id="camClose">Tutup</button><button type="button" class="btn" id="torch" hidden>🔦 Lampu</button><button type="button" class="btn primary" id="shoot">📸 Jepret</button></div>
+  <label class="btn sm" style="margin-top:8px">Pilih gambar dari galeri<input type="file" id="galeri" accept="image/*" hidden></label>
+</dialog>
+
+<script src="/common.js"></script>
+<script src="/camera.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
