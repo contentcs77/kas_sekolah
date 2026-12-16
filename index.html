@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kas Iuran — SMP Pasundan 3</title>
+<meta name="theme-color" content="#0f1a2f">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1>Kas Iuran SMP Pasundan 3</h1><small id="update">Memuat data…</small></div><a class="btn sm" href="/admin">Admin</a></header>
+  <div class="stats" id="stats"></div>
+  <div class="charts" id="charts"></div>
+
+  <section class="card">
+    <h2>Rekap Kas — Berita Acara Laporan KAS</h2>
+    <div class="row">
+      <select id="periode" aria-label="Periode"><option value="bulan">Bulan ini</option><option value="minggu">Minggu ini</option><option value="semua">Semua</option><option value="custom">Pilih tanggal</option></select>
+      <input type="date" id="dari" aria-label="Dari tanggal" hidden><input type="date" id="sampai" aria-label="Sampai tanggal" hidden>
+    </div>
+    <div class="scroll sep" id="rekap"></div>
+    <div class="row sep"><button class="btn" id="xls">⬇ Excel</button><button class="btn primary" id="pdf">⬇ PDF</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Status Iuran Siswa</h2>
+    <div class="row"><input id="cari" placeholder="Cari nama…" aria-label="Cari nama"><select id="filter" aria-label="Status"><option value="">Semua status</option></select></div>
+    <div class="scroll sep"><table><thead><tr><th>No</th><th>Nama</th><th>Progres</th><th class="num">Total</th><th class="num">Bayar</th><th>Status</th></tr></thead><tbody id="siswa"></tbody></table></div>
+  </section>
+<footer>
+  <div class="row">
+    <a class="btn sm" href="https://www.linkedin.com/in/yudi-dwiranto-cs77" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn sm" href="https://web.facebook.com/ydwiranto" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn sm" href="https://www.instagram.com/cahsragen_77" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn sm" href="https://wa.me/6281389188903" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn sm" href="https://id.shp.ee/yudmwbm1" target="_blank" rel="noopener">Shopee</a>
+    <a class="btn sm" href="https://www.tiktok.com/@selarasdirumah" target="_blank" rel="noopener">TikTok</a>
+  </div>
+  Handcrafted with ❤️ by <strong>Andrew Dwiranto</strong> (Cah_Sragen_77, Indonesia)<br>© 2026 Hak Cipta Dilindungi Undang-Undang
+</footer>
+</div>
+<script src="/common.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>
